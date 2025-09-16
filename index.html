@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart AI + Google Search</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; margin:0; padding:0; background:#f9fafb; color:#111; }
+    header { background:#2563eb; color:white; padding:15px; text-align:center; font-size:1.5em; font-weight:600; position:sticky; top:0; z-index:10; }
+    .search-bar { display:flex; align-items:center; padding:15px; background:white; box-shadow:0 2px 4px rgba(0,0,0,0.05); }
+    #searchBox { flex:1; padding:12px; font-size:1em; border:1px solid #ddd; border-radius:8px; }
+    #btn,#voiceBtn { margin-left:10px; padding:12px 14px; font-size:1em; border:none; border-radius:8px; background:#2563eb; color:white; cursor:pointer; font-weight:600; }
+    #btn:hover,#voiceBtn:hover { background:#1d4ed8; }
+    #voiceBtn.active { background:#dc2626; }
+    .container { display:grid; grid-template-columns:1fr 1fr; gap:15px; padding:15px; }
+    .panel { background:white; border-radius:12px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.05); }
+    .panel h2 { margin-top:0; font-size:1.2em; border-bottom:2px solid #f3f4f6; padding-bottom:8px; color:#2563eb; }
+    .result { margin-bottom:12px; }
+    .result a { text-decoration:none; color:#2563eb; font-weight:600; display:block; margin-bottom:4px; }
+    .ads-box,.affiliate-box { margin-top:20px; border:1px dashed #ddd; padding:12px; border-radius:8px; text-align:center; background:#f9fafb; }
+    .affiliate-box h3 { margin:0 0 8px 0; color:#dc2626; }
+    @media(max-width:768px){ .container { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>🔎 Smart Search (Google + AI)</header>
+
+  <div class="search-bar">
+    <input id="searchBox" type="text" placeholder="Search anything...">
+    <button id="btn">Search</button>
+    <button id="voiceBtn">🎤</button>
+  </div>
+
+  <div class="container">
+    <div class="panel" id="googleResults">
+      <h2>🌐 Google Results</h2>
+      <div id="gResults"></div>
+      <div class="ads-box">
+        <h3>Sponsored Ads</h3>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="YOUR-AD-CLIENT-ID"
+             data-ad-slot="YOUR-AD-SLOT"
+             data-ad-format="auto"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </div>
+
+    <div class="panel" id="aiResults">
+      <h2>🤖 AI Answer</h2>
+      <div id="aResults"></div>
+      <div class="affiliate-box" id="affiliateBox" style="display:none;">
+        <h3>🔥 Recommended Product</h3>
+        <p id="affiliateText"></p>
+        <a id="affiliateLink" href="#" target="_blank">View on Amazon</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // 🔑 Replace these placeholders with your actual keys
+  const googleApiKey = "YOUR_GOOGLE_API_KEY";
+  const searchEngineId = "YOUR_CX_ID";
+  const openaiKey = "YOUR_OPENAI_KEY";
+
+  const affiliateMap = {
+    phone:{text:"Looking for the best phone? Check this one:",link:"https://www.amazon.in/dp/B0CSGHW2GX?tag=youraffiliateid-21"},
+    laptop:{text:"Need a powerful laptop? Here’s a great choice:",link:"https://www.amazon.in/dp/B0D2H5S65K?tag=youraffiliateid-21"},
+    tv:{text:"Upgrade your entertainment with this TV:",link:"https://www.amazon.in/dp/B0D9MC7SR7?tag=youraffiliateid-21"},
+    headphones:{text:"Enjoy music with these headphones:",link:"https://www.amazon.in/dp/B09V34CHQ7?tag=youraffiliateid-21"},
+    shoes:{text:"Stylish shoes recommended for you:",link:"https://www.amazon.in/dp/B0C6TZFVY8?tag=youraffiliateid-21"},
+    book:{text:"Here’s a popular book you may like:",link:"https://www.amazon.in/dp/0143442295?tag=youraffiliateid-21"},
+    camera:{text:"Capture your moments with this camera:",link:"https://www.amazon.in/dp/B0BPVDHZC8?tag=youraffiliateid-21"},
+    smartwatch:{text:"Track your fitness with this smartwatch:",link:"https://www.amazon.in/dp/B0CSFJYZQG?tag=youraffiliateid-21"},
+    tablet:{text:"Work and play with this tablet:",link:"https://www.amazon.in/dp/B0C37X9K77?tag=youraffiliateid-21"},
+    refrigerator:{text:"Keep things cool with this refrigerator:",link:"https://www.amazon.in/dp/B0CNK74NNX?tag=youraffiliateid-21"},
+    washing:{text:"Make laundry easier with this washing machine:",link:"https://www.amazon.in/dp/B0C7V7NFRS?tag=youraffiliateid-21"}
+  };
+
+  function updateAffiliate(query){
+    query=query.toLowerCase();
+    let found=null;
+    for(let keyword in affiliateMap){ if(query.includes(keyword)){ found=affiliateMap[keyword]; break; } }
+    if(found){
+      document.getElementById("affiliateBox").style.display="block";
+      document.getElementById("affiliateText").innerText=found.text;
+      document.getElementById("affiliateLink").href=found.link;
+    } else { document.getElementById("affiliateBox").style.display="none"; }
+  }
+
+  async function runSearch(query){
+    if(!query) return;
+    document.getElementById("gResults").innerHTML="Loading...";
+    document.getElementById("aResults").innerHTML="Thinking...";
+    updateAffiliate(query);
+
+    // Google Results
+    let gRes=await fetch(`https://www.googleapis.com/customsearch/v1?key=${googleApiKey}&cx=${searchEngineId}&q=${query}`);
+    let gData=await gRes.json();
+    let gHtml="";
+    if(gData.items){ gData.items.forEach(item=>{ gHtml+=`<div class="result"><a href="${item.link}" target="_blank">${item.title}</a><p>${item.snippet}</p></div>`; }); }
+    else gHtml="No results found.";
+    document.getElementById("gResults").innerHTML=gHtml;
+
+    // AI Answer
+    let aRes=await fetch("https://api.openai.com/v1/chat/completions",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":`Bearer ${openaiKey}`},
+      body:JSON.stringify({model:"gpt-3.5-turbo",messages:[{role:"user",content:query}]})
+    });
+    let aData=await aRes.json();
+    let aiAnswer=aData.choices[0].message.content;
+    document.getElementById("aResults").innerText=aiAnswer;
+  }
+
+  document.getElementById("btn").addEventListener("click",()=>{ runSearch(document.getElementById("searchBox").value); });
+
+  // Voice search
+  const voiceBtn=document.getElementById("voiceBtn");
+  let recognition;
+  if("webkitSpeechRecognition" in window){
+    recognition=new webkitSpeechRecognition();
+    recognition.continuous=false;
+    recognition.lang="en-US";
+    recognition.onstart=()=>{ voiceBtn.classList.add("active"); voiceBtn.innerText="🎙️"; };
+    recognition.onend=()=>{ voiceBtn.classList.remove("active"); voiceBtn.innerText="🎤"; };
+    recognition.onresult=(event)=>{ 
+      let transcript=event.results[0][0].transcript;
+      document.getElementById("searchBox").value=transcript;
+      runSearch(transcript);
+    };
+    voiceBtn.addEventListener("click",()=>{ recognition.start(); });
+  } else { voiceBtn.style.display="none"; }
+</script>
+</body>
+</html>
