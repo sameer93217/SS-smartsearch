@@ -40,6 +40,7 @@
       <div id="gResults"></div>
       <div class="ads-box">
         <h3>Sponsored Ads</h3>
+        <!-- Replace YOUR-AD-CLIENT-ID and YOUR-AD-SLOT with your AdSense info -->
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
         <ins class="adsbygoogle"
              style="display:block"
@@ -62,23 +63,26 @@
   </div>
 
 <script>
-  // 🔑 Replace these placeholders with your actual keys
-  const googleApiKey = "YOUR_GOOGLE_API_KEY";
-  const searchEngineId = "YOUR_CX_ID";
-  const openaiKey = "YOUR_OPENAI_KEY";
+  // 🔑 REPLACE THESE WITH YOUR KEYS
+  const googleApiKey = "AIzaSyDEM9zBG6oG_2vgPB3m-ZeMtbzLIBeEydc";// Google Custom Search API Key
+  const searchEngineId = "23a74729578004907">
+</script>"<script async src="https://cse.google.com/cse.js?cx=
+<div class="gcse-search"></div>";// Google Custom Search Engine ID
+  const openaiKey = "YOUR_OPENAI_KEY";// OpenAI API Key
 
+  // Affiliate placeholders
   const affiliateMap = {
-    phone:{text:"Looking for the best phone? Check this one:",link:"https://www.amazon.in/dp/B0CSGHW2GX?tag=youraffiliateid-21"},
-    laptop:{text:"Need a powerful laptop? Here’s a great choice:",link:"https://www.amazon.in/dp/B0D2H5S65K?tag=youraffiliateid-21"},
-    tv:{text:"Upgrade your entertainment with this TV:",link:"https://www.amazon.in/dp/B0D9MC7SR7?tag=youraffiliateid-21"},
-    headphones:{text:"Enjoy music with these headphones:",link:"https://www.amazon.in/dp/B09V34CHQ7?tag=youraffiliateid-21"},
-    shoes:{text:"Stylish shoes recommended for you:",link:"https://www.amazon.in/dp/B0C6TZFVY8?tag=youraffiliateid-21"},
-    book:{text:"Here’s a popular book you may like:",link:"https://www.amazon.in/dp/0143442295?tag=youraffiliateid-21"},
-    camera:{text:"Capture your moments with this camera:",link:"https://www.amazon.in/dp/B0BPVDHZC8?tag=youraffiliateid-21"},
-    smartwatch:{text:"Track your fitness with this smartwatch:",link:"https://www.amazon.in/dp/B0CSFJYZQG?tag=youraffiliateid-21"},
-    tablet:{text:"Work and play with this tablet:",link:"https://www.amazon.in/dp/B0C37X9K77?tag=youraffiliateid-21"},
-    refrigerator:{text:"Keep things cool with this refrigerator:",link:"https://www.amazon.in/dp/B0CNK74NNX?tag=youraffiliateid-21"},
-    washing:{text:"Make laundry easier with this washing machine:",link:"https://www.amazon.in/dp/B0C7V7NFRS?tag=youraffiliateid-21"}
+    phone:{text:"Looking for the best phone? Check this one:",link:"https://www.amazon.in/dp/B0CSGHW2GX?tag=YOUR-AFFILIATE-ID"},
+    laptop:{text:"Need a powerful laptop? Here’s a great choice:",link:"https://www.amazon.in/dp/B0D2H5S65K?tag=YOUR-AFFILIATE-ID"},
+    tv:{text:"Upgrade your entertainment with this TV:",link:"https://www.amazon.in/dp/B0D9MC7SR7?tag=YOUR-AFFILIATE-ID"},
+    headphones:{text:"Enjoy music with these headphones:",link:"https://www.amazon.in/dp/B09V34CHQ7?tag=YOUR-AFFILIATE-ID"},
+    shoes:{text:"Stylish shoes recommended for you:",link:"https://www.amazon.in/dp/B0C6TZFVY8?tag=YOUR-AFFILIATE-ID"},
+    book:{text:"Here’s a popular book you may like:",link:"https://www.amazon.in/dp/0143442295?tag=YOUR-AFFILIATE-ID"},
+    camera:{text:"Capture your moments with this camera:",link:"https://www.amazon.in/dp/B0BPVDHZC8?tag=YOUR-AFFILIATE-ID"},
+    smartwatch:{text:"Track your fitness with this smartwatch:",link:"https://www.amazon.in/dp/B0CSFJYZQG?tag=YOUR-AFFILIATE-ID"},
+    tablet:{text:"Work and play with this tablet:",link:"https://www.amazon.in/dp/B0C37X9K77?tag=YOUR-AFFILIATE-ID"},
+    refrigerator:{text:"Keep things cool with this refrigerator:",link:"https://www.amazon.in/dp/B0CNK74NNX?tag=YOUR-AFFILIATE-ID"},
+    washing:{text:"Make laundry easier with this washing machine:",link:"https://www.amazon.in/dp/B0C7V7NFRS?tag=YOUR-AFFILIATE-ID"}
   };
 
   function updateAffiliate(query){
