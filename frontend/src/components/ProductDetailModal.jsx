@@ -68,28 +68,21 @@ const ProductDetailModal = ({ product, isOpen, onClose, onAddToCart }) => {
   };
 
   const getDiscountMessage = () => {
-    if (quantity >= 10) {
-      return '🎉 Amazing! 20% discount on 10+ pieces';
-    } else if (quantity >= 5) {
-      return '🎁 Great! 15% discount on 5+ pieces';
-    } else if (quantity >= 3) {
-      return '✨ Nice! 10% discount on 3+ pieces';
-    } else if (quantity >= 2) {
-      return '💫 Good! 5% discount on 2+ pieces';
+    if (quantity >= 2) {
+      return 'Special discounts available on bulk orders! Contact us for pricing.';
     }
     return null;
   };
 
   const handleWhatsAppEnquiry = () => {
-    const discountMsg = getDiscountMessage();
     const message = `Hello! I am interested in ${product.name}
 
 Quantity: ${quantity} piece${quantity > 1 ? 's' : ''}
 Weight per piece: ${selectedWeight} grams
 Silver Purity: ${selectedPurity}%
-${discountMsg ? `\n${discountMsg}` : ''}
+Total Weight: ${selectedWeight * quantity} grams
 
-Please share details about availability, pricing and total cost.`;
+Please share details about availability, pricing and discount for ${quantity} piece${quantity > 1 ? 's' : ''}.`;
 
     const whatsappUrl = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
