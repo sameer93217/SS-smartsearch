@@ -1439,9 +1439,10 @@ body {
    ======================================== */
 
 .footer {
-  background: var(--text-primary);
-  color: var(--bg-primary);
+  background: #000000;
+  color: var(--text-primary);
   padding: 60px 0 24px;
+  border-top: 2px solid var(--border-silver);
 }
 
 .footer-content {
