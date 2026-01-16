@@ -10,7 +10,7 @@ import os
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 # JWT settings
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "your-secret-key-change-in-production-2024")
+SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "jilani-khan-silver-works-secure-key-" + os.urandom(16).hex())
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 43200  # 30 days
 
