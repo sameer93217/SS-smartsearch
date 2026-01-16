@@ -318,7 +318,10 @@ body {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255, 254, 242, 0.95) 0%, rgba(246, 245, 232, 0.85) 100%);
+  background: linear-gradient(135deg, 
+    rgba(253, 252, 247, 0.97) 0%, 
+    rgba(245, 243, 237, 0.92) 50%,
+    rgba(232, 230, 220, 0.88) 100%);
 }
 
 .hero-content {
