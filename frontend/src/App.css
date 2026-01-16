@@ -892,7 +892,7 @@ body {
 
 .product-card-content {
   padding: 32px;
-  background: linear-gradient(to bottom, var(--bg-primary), var(--bg-secondary));
+  background: linear-gradient(to bottom, var(--bg-card), var(--bg-secondary));
 }
 
 .product-card-title {
@@ -900,9 +900,10 @@ body {
   font-weight: 500;
   line-height: 1.4;
   margin-bottom: 12px;
-  color: var(--brand-wine);
+  color: var(--silver-bright);
   letter-spacing: 0.02em;
   font-family: 'Playfair Display', serif;
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
 }
 
 .product-card-description {
