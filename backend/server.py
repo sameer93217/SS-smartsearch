@@ -44,6 +44,265 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # ========================================
+# AUTHENTICATION API
+# ========================================
+
+@api_router.post("/auth/register", response_model=Token)
+async def register(user: UserCreate):
+    """Register new user"""
+    try:
+        # Check if user already exists
+        identifier_query = []
+        if user.email:
+            identifier_query.append({"email": user.email})
+        if user.phone:
+            identifier_query.append({"phone": user.phone})
+        
+        existing_user = await db.users.find_one({"$or": identifier_query})
+        if existing_user:
+            raise HTTPException(
+                status_code=400,
+                detail="User with this email or phone already exists"
+            )
+        
+        # Create user
+        user_id = str(uuid.uuid4())
+        user_dict = user.dict(exclude={'password'})
+        user_dict["user_id"] = user_id
+        user_dict["password_hash"] = get_password_hash(user.password)
+        user_dict["created_at"] = datetime.utcnow()
+        user_dict["updated_at"] = datetime.utcnow()
+        
+        await db.users.insert_one(user_dict)
+        
+        # Create access token
+        token_data = {
+            "user_id": user_id,
+            "email": user.email,
+            "phone": user.phone
+        }
+        access_token = create_access_token(token_data)
+        
+        user_response = UserResponse(
+            user_id=user_id,
+            email=user.email,
+            phone=user.phone,
+            name=user.name,
+            created_at=user_dict["created_at"]
+        )
+        
+        return Token(access_token=access_token, user=user_response)
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error registering user: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/auth/login", response_model=Token)
+async def login(credentials: UserLogin):
+    """Login user with email/phone and password"""
+    try:
+        # Find user by email or phone
+        user = await db.users.find_one({
+            "$or": [
+                {"email": credentials.identifier},
+                {"phone": credentials.identifier}
+            ]
+        })
+        
+        if not user or not verify_password(credentials.password, user["password_hash"]):
+            raise HTTPException(
+                status_code=401,
+                detail=\"Incorrect email/phone or password\"
+            )
+        
+        # Create access token
+        token_data = {
+            "user_id": user["user_id"],
+            "email": user.get("email"),
+            "phone": user.get("phone")
+        }
+        access_token = create_access_token(token_data)
+        
+        user_response = UserResponse(
+            user_id=user["user_id"],
+            email=user.get("email"),
+            phone=user.get("phone"),
+            name=user["name"],
+            created_at=user["created_at"]
+        )
+        
+        return Token(access_token=access_token, user=user_response)
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error logging in: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/auth/me", response_model=UserResponse)
+async def get_current_user_info(current_user: dict = Depends(get_current_user)):
+    """Get current logged-in user info"""
+    try:
+        user = await db.users.find_one({"user_id": current_user["user_id"]}, {"_id": 0, "password_hash": 0})
+        if not user:
+            raise HTTPException(status_code=404, detail="User not found")
+        
+        return UserResponse(**user)
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error fetching user info: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.put("/auth/update", response_model=UserResponse)
+async def update_user_profile(
+    user_update: UserUpdate,
+    current_user: dict = Depends(get_current_user)
+):
+    """Update user profile"""
+    try:
+        update_data = {k: v for k, v in user_update.dict().items() if v is not None}
+        
+        if not update_data:
+            raise HTTPException(status_code=400, detail="No fields to update")
+        
+        update_data["updated_at"] = datetime.utcnow()
+        
+        result = await db.users.update_one(
+            {"user_id": current_user["user_id"]},
+            {"$set": update_data}
+        )
+        
+        if result.matched_count == 0:
+            raise HTTPException(status_code=404, detail="User not found")
+        
+        updated_user = await db.users.find_one(
+            {"user_id": current_user["user_id"]},
+            {"_id": 0, "password_hash": 0}
+        )
+        
+        return UserResponse(**updated_user)
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error updating user: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.put("/auth/change-password")
+async def change_password(
+    password_change: PasswordChange,
+    current_user: dict = Depends(get_current_user)
+):
+    """Change user password"""
+    try:
+        user = await db.users.find_one({"user_id": current_user["user_id"]})
+        
+        if not verify_password(password_change.old_password, user["password_hash"]):
+            raise HTTPException(status_code=400, detail="Incorrect current password")
+        
+        new_password_hash = get_password_hash(password_change.new_password)
+        
+        await db.users.update_one(
+            {"user_id": current_user["user_id"]},
+            {"$set": {"password_hash": new_password_hash, "updated_at": datetime.utcnow()}}
+        )
+        
+        return {"success": True, "message": "Password changed successfully"}
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error changing password: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ========================================
+# CART API
+# ========================================
+
+@api_router.get("/cart")
+async def get_cart(current_user: dict = Depends(get_current_user)):
+    """Get user's cart"""
+    try:
+        cart = await db.carts.find_one({"user_id": current_user["user_id"]}, {"_id": 0})
+        
+        if not cart:
+            return {"success": True, "data": {"items": []}}
+        
+        # Populate product details
+        cart_items_detailed = []
+        for item in cart.get("items", []):
+            product = await db.products.find_one(
+                {"product_id": item["product_id"]},
+                {"_id": 0, "product_id": 1, "name": 1, "price": 1, "image": 1}
+            )
+            if product:
+                cart_items_detailed.append({
+                    "product_id": product["product_id"],
+                    "product_name": product["name"],
+                    "price": product["price"],
+                    "image": product["image"],
+                    "quantity": item["quantity"]
+                })
+        
+        return {
+            "success": True,
+            "data": {
+                "items": cart_items_detailed,
+                "updated_at": cart.get("updated_at")
+            }
+        }
+        
+    except Exception as e:
+        logger.error(f"Error fetching cart: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/cart")
+async def update_cart(
+    cart_update: CartUpdate,
+    current_user: dict = Depends(get_current_user)
+):
+    """Update user's cart"""
+    try:
+        cart_data = {
+            "user_id": current_user["user_id"],
+            "items": [item.dict() for item in cart_update.items],
+            "updated_at": datetime.utcnow()
+        }
+        
+        result = await db.carts.update_one(
+            {"user_id": current_user["user_id"]},
+            {"$set": cart_data},
+            upsert=True
+        )
+        
+        return {
+            "success": True,
+            "message": "Cart updated successfully"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error updating cart: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.delete("/cart")
+async def clear_cart(current_user: dict = Depends(get_current_user)):
+    """Clear user's cart"""
+    try:
+        await db.carts.delete_one({"user_id": current_user["user_id"]})
+        
+        return {
+            "success": True,
+            "message": "Cart cleared successfully"
+        }
+        
+    except Exception as e:
+        logger.error(f"Error clearing cart: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+# ========================================
 # PRODUCTS API
 # ========================================
 
