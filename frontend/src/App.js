@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Cart from './components/Cart';
 import ProductCard from './components/ProductCard';
 import AuthModal from './components/AuthModal';
+import ProductDetailModal from './components/ProductDetailModal';
 import { products, testimonials, galleryImages, categories, companyInfo } from './mock';
 import { Button } from './components/ui/button';
 import { Star, Phone, Mail, MapPin, Award, Users, Clock, Shield, ArrowRight } from 'lucide-react';
@@ -16,6 +17,8 @@ function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isProductDetailOpen, setIsProductDetailOpen] = useState(false);
   const { isAuthenticated } = useAuth();
 
   useEffect(() => {
