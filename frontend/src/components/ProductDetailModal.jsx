@@ -136,6 +136,11 @@ Please share details about availability, pricing and total cost.`;
             {product.featured && (
               <span className="product-detail-badge">FEATURED</span>
             )}
+            {/* Display Price */}
+            <div className="product-detail-price-display">
+              <span className="price-label">Base Price</span>
+              <span className="price-value">₹{product.price}</span>
+            </div>
           </div>
 
           {/* Product Info & Customization */}
@@ -147,6 +152,54 @@ Please share details about availability, pricing and total cost.`;
             {/* Customization Section */}
             <div className="customization-section">
               <h3 className="customization-title">Customize Your Order</h3>
+
+              {/* Quantity Selection */}
+              <div className="customization-group">
+                <label className="customization-label">
+                  Select Quantity (Pieces)
+                  <span className="customization-highlight">Buy More, Save More!</span>
+                </label>
+
+                <div className="quantity-selector-large">
+                  <button
+                    onClick={handleQuantityDecrement}
+                    className="quantity-btn-large"
+                    disabled={quantity <= 1}
+                  >
+                    <Minus />
+                  </button>
+
+                  <div className="quantity-display-large">
+                    <span className="quantity-value-large">{quantity}</span>
+                    <span className="quantity-unit-large">piece{quantity > 1 ? 's' : ''}</span>
+                  </div>
+
+                  <button
+                    onClick={handleQuantityIncrement}
+                    className="quantity-btn-large"
+                  >
+                    <Plus />
+                  </button>
+                </div>
+
+                {/* Discount Incentive Message */}
+                {discountMessage && (
+                  <div className="discount-message">
+                    {discountMessage}
+                  </div>
+                )}
+
+                {/* Bulk Purchase Benefits */}
+                <div className="bulk-benefits">
+                  <p className="bulk-title">🎁 Bulk Purchase Discounts:</p>
+                  <ul className="bulk-list">
+                    <li>2+ pieces = 5% off</li>
+                    <li>3+ pieces = 10% off</li>
+                    <li>5+ pieces = 15% off</li>
+                    <li>10+ pieces = 20% off</li>
+                  </ul>
+                </div>
+              </div>
 
               {/* Weight Selection */}
               <div className="customization-group">
@@ -180,7 +233,6 @@ Please share details about availability, pricing and total cost.`;
                   </button>
                 </div>
 
-                {/* Weight Slider */}
                 <input
                   type="range"
                   min={minWeight}
@@ -218,7 +270,6 @@ Please share details about availability, pricing and total cost.`;
                   </select>
                 </div>
 
-                {/* Purity Slider */}
                 <input
                   type="range"
                   min={minPurity}
@@ -236,32 +287,51 @@ Please share details about availability, pricing and total cost.`;
 
             {/* Selection Summary */}
             <div className="selection-summary">
-              <h4 className="summary-title">Your Selection</h4>
+              <h4 className="summary-title">Your Selection Summary</h4>
               <div className="summary-details">
                 <div className="summary-item">
                   <span className="summary-label">Product:</span>
                   <span className="summary-value">{product.name}</span>
                 </div>
                 <div className="summary-item">
-                  <span className="summary-label">Weight:</span>
+                  <span className="summary-label">Quantity:</span>
+                  <span className="summary-value">{quantity} piece{quantity > 1 ? 's' : ''}</span>
+                </div>
+                <div className="summary-item">
+                  <span className="summary-label">Weight per piece:</span>
                   <span className="summary-value">{selectedWeight} grams</span>
                 </div>
                 <div className="summary-item">
                   <span className="summary-label">Purity:</span>
                   <span className="summary-value">{selectedPurity}% Silver</span>
                 </div>
+                <div className="summary-item summary-total">
+                  <span className="summary-label">Total Weight:</span>
+                  <span className="summary-value-highlight">{selectedWeight * quantity} grams</span>
+                </div>
               </div>
             </div>
 
-            {/* WhatsApp Enquiry Button */}
-            <Button
-              onClick={handleWhatsAppEnquiry}
-              disabled={!isValid}
-              className="btn-primary btn-whatsapp-enquiry"
-            >
-              <MessageCircle className="icon-sm" />
-              Send Enquiry on WhatsApp
-            </Button>
+            {/* Action Buttons */}
+            <div className="action-buttons">
+              <Button
+                onClick={handleAddToCartClick}
+                disabled={!isValid}
+                className="btn-primary btn-add-to-cart-modal"
+              >
+                <ShoppingCart className="icon-sm" />
+                Add {quantity} to Cart
+              </Button>
+
+              <Button
+                onClick={handleWhatsAppEnquiry}
+                disabled={!isValid}
+                className="btn-primary btn-whatsapp-enquiry"
+              >
+                <MessageCircle className="icon-sm" />
+                Enquire on WhatsApp
+              </Button>
+            </div>
 
             {!isValid && (
               <p className="validation-message">
