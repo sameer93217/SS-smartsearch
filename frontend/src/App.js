@@ -188,11 +188,12 @@ function App() {
           {/* Products Grid */}
           <div className="products-grid">
             {filteredProducts.map(product => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onAddToCart={handleAddToCart}
-              />
+              <div key={product.id} onClick={() => handleProductClick(product)}>
+                <ProductCard
+                  product={product}
+                  onAddToCart={handleAddToCart}
+                />
+              </div>
             ))}
           </div>
         </div>
