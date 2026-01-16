@@ -761,8 +761,9 @@ body {
 
 .feature-card:hover {
   transform: translateY(-8px);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--brand-gold);
+  box-shadow: var(--shadow-xl), 0 0 50px rgba(255,255,255,0.2);
+  border-color: var(--silver-bright);
+  animation: silver-glow 2s ease-in-out infinite;
 }
 
 .feature-icon {
