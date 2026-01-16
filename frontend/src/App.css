@@ -142,9 +142,9 @@ body {
 .App {
   min-height: 100vh;
   background: radial-gradient(circle at top right, 
-    var(--platinum) 0%, 
+    #1A1A1A 0%, 
     var(--bg-primary) 40%,
-    var(--bg-secondary) 100%);
+    #0A0A0A 100%);
   position: relative;
 }
 
@@ -157,10 +157,24 @@ body {
   bottom: 0;
   background: var(--gradient-silver);
   background-size: 400% 400%;
-  opacity: 0.03;
+  opacity: 0.08;
   pointer-events: none;
   z-index: 0;
   animation: shimmer 8s ease-in-out infinite;
+}
+
+.App::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.3;
 }
 
 /* ========================================
