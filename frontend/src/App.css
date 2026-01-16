@@ -3,87 +3,82 @@
    Heritage Luxury Theme
    ======================================== */
 
-/* Ultra Premium Dark Silver Theme - METALLIC SHIMMER ON DARK */
+/* STUNNING PREMIUM DARK THEME - Perfect Contrast & Visibility */
 :root {
-  /* Dark Elegant Backgrounds - Like Black Velvet */
-  --bg-primary: #0F0F0F;
-  --bg-secondary: #1A1A1A;
-  --bg-subtle: #252525;
-  --bg-card: #1E1E1E;
+  /* Rich Dark Backgrounds - Deep & Elegant */
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #141414;
+  --bg-card: #1C1C1C;
+  --bg-subtle: #262626;
+  --bg-hover: #2A2A2A;
   
-  /* Metallic Silver Accents - BRILLIANT SHIMMER */
-  --silver: #C0C0C0;
-  --silver-light: #E8E8E8;
-  --silver-bright: #F5F5F5;
-  --silver-dark: #A0A0A0;
-  --silver-shine: #FFFFFF;
-  --platinum: #E5E4E2;
-  --chrome: #8B8B8B;
+  /* Brilliant Metallic Silver - HIGH CONTRAST */
+  --silver: #D4D4D4;
+  --silver-light: #EEEEEE;
+  --silver-bright: #FFFFFF;
+  --silver-medium: #B8B8B8;
+  --silver-dark: #9E9E9E;
+  --platinum: #E8E8E8;
+  --chrome: #C2C2C2;
   
-  /* Luxury Accents - Bright Gold on Dark */
+  /* Stunning Gold Accents - VIBRANT */
   --brand-gold: #FFD700;
-  --brand-gold-dark: #DAA520;
-  --brand-gold-light: #FFF5CC;
+  --brand-gold-dark: #FFA500;
+  --brand-gold-light: #FFEC8B;
+  --brand-gold-bright: #FFFF00;
   
-  /* Rich Text Hierarchy - Light on Dark */
-  --text-primary: #F5F5F5;
-  --text-secondary: #C0C0C0;
-  --text-light: #8A8A8A;
-  --text-meta: #A0A0A0;
-  --text-inverse: #0F0F0F;
+  /* Perfect Text Hierarchy - ALL VISIBLE */
+  --text-primary: #FFFFFF;
+  --text-secondary: #D4D4D4;
+  --text-light: #B8B8B8;
+  --text-meta: #9E9E9E;
+  --text-inverse: #0A0A0A;
   
-  /* Interactive States */
-  --interactive-base: #E8E8E8;
-  --interactive-hover: #FFFFFF;
+  /* Interactive States - BRIGHT & CLEAR */
+  --interactive-base: #FFFFFF;
+  --interactive-hover: #FFD700;
   --focus-outline: #FFD700;
   
-  /* Elegant Borders - Subtle Silver */
+  /* Crystal Clear Borders */
   --border-light: #3A3A3A;
   --border-medium: #505050;
-  --border-silver: rgba(192,192,192,0.3);
-  --border-bright: rgba(255,255,255,0.2);
+  --border-bright: #707070;
+  --border-silver: rgba(212,212,212,0.3);
+  --border-gold: rgba(255,215,0,0.5);
   
-  /* Metallic Shadows - Brilliant Silver Glow */
+  /* Stunning Glow Effects */
   --shadow-sm: 0 2px 12px rgba(255,255,255,0.15);
   --shadow-md: 0 6px 24px rgba(255,255,255,0.20);
   --shadow-lg: 0 12px 40px rgba(255,255,255,0.25);
   --shadow-xl: 0 20px 60px rgba(255,255,255,0.30);
-  --shadow-silver: 0 8px 32px rgba(255,255,255,0.5);
-  --shadow-gold: 0 8px 32px rgba(255,215,0,0.4);
+  --shadow-silver: 0 0 40px rgba(255,255,255,0.4);
+  --shadow-gold: 0 0 40px rgba(255,215,0,0.6);
   
-  /* Silver Shimmer Gradients - ENHANCED FOR DARK BG */
+  /* Premium Gradients - HIGH CONTRAST */
   --gradient-silver: linear-gradient(135deg, 
-    #A0A0A0 0%, 
+    #9E9E9E 0%, 
     #FFFFFF 25%,
-    #C0C0C0 50%,
+    #D4D4D4 50%,
     #FFFFFF 75%,
-    #A0A0A0 100%);
+    #9E9E9E 100%);
   
-  --gradient-chrome: linear-gradient(135deg,
-    #6B6B6B 0%,
-    #C0C0C0 25%,
-    #FFFFFF 50%,
-    #C0C0C0 75%,
-    #6B6B6B 100%);
+  --gradient-gold: linear-gradient(135deg,
+    #FFA500 0%,
+    #FFD700 50%,
+    #FFEC8B 100%);
     
   --gradient-platinum: linear-gradient(135deg,
-    #B8B8B8 0%,
+    #C2C2C2 0%,
     #FFFFFF 50%,
-    #B8B8B8 100%);
-    
-  --gradient-dark-shine: radial-gradient(circle at center,
-    rgba(255,255,255,0.15) 0%,
-    rgba(0,0,0,0) 70%);
-  
-  /* Animated Shimmer */
-  --shimmer-animation: shimmer 3s ease-in-out infinite;
+    #C2C2C2 100%);
   
   /* Status Colors */
-  --status-success: #E8E8E8;
+  --status-success: #4CAF50;
   --status-warning: #FFD700;
+  --status-error: #FF6B6B;
 }
 
-/* Enhanced Silver Shimmer Animation */
+/* Shimmer Animations - Enhanced */
 @keyframes shimmer {
   0% {
     background-position: -200% center;
@@ -95,23 +90,23 @@
 
 @keyframes silver-glow {
   0%, 100% {
-    box-shadow: 0 0 30px rgba(255,255,255,0.4),
-                0 0 60px rgba(192,192,192,0.3),
+    box-shadow: 0 0 40px rgba(255,255,255,0.4),
+                0 0 80px rgba(212,212,212,0.3),
                 inset 0 0 30px rgba(255,255,255,0.1);
   }
   50% {
-    box-shadow: 0 0 50px rgba(255,255,255,0.6),
-                0 0 100px rgba(192,192,192,0.5),
+    box-shadow: 0 0 60px rgba(255,255,255,0.7),
+                0 0 120px rgba(212,212,212,0.5),
                 inset 0 0 50px rgba(255,255,255,0.2);
   }
 }
 
 @keyframes gold-pulse {
   0%, 100% {
-    box-shadow: 0 0 30px rgba(255,215,0,0.4);
+    box-shadow: 0 0 30px rgba(255,215,0,0.5);
   }
   50% {
-    box-shadow: 0 0 60px rgba(255,215,0,0.7);
+    box-shadow: 0 0 60px rgba(255,215,0,0.9);
   }
 }
 
