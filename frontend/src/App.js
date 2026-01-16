@@ -93,7 +93,8 @@ function App() {
       <ProductDetailModal 
         product={selectedProduct} 
         isOpen={isProductDetailOpen} 
-        onClose={handleCloseProductDetail} 
+        onClose={handleCloseProductDetail}
+        onAddToCart={handleAddToCart}
       />
       
       {/* Hero Section */}
