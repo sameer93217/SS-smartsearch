@@ -273,14 +273,14 @@ body {
    ======================================== */
 
 .navigation-header {
-  background: rgba(250, 248, 243, 0.98);
-  border-bottom: 2px solid var(--border-gold);
+  background: rgba(15, 15, 15, 0.95);
+  border-bottom: 2px solid var(--border-silver);
   padding: 28px 0;
   position: sticky;
   top: 0;
   z-index: 100;
   backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-md), 0 0 50px rgba(255,255,255,0.1);
   transition: all 0.3s ease;
 }
 
@@ -293,13 +293,14 @@ body {
 .navigation-logo {
   font-size: 24px;
   font-weight: 600;
-  color: var(--brand-wine);
+  color: var(--silver-bright);
   cursor: pointer;
   transition: all 0.3s ease;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-family: 'Cinzel', serif;
   position: relative;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
 }
 
 .navigation-logo::after {
@@ -309,17 +310,21 @@ body {
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--brand-rose-gold), var(--brand-bronze));
+  background: var(--gradient-silver);
+  background-size: 200% 200%;
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
 }
 
 .navigation-logo:hover {
-  color: var(--brand-rose-gold);
+  color: var(--silver-shine);
   transform: translateY(-2px);
+  animation: silver-glow 2s ease-in-out infinite;
 }
 
 .navigation-logo:hover::after {
   width: 100%;
+  animation: shimmer 2s infinite;
 }
 
 .navigation-menu {
@@ -334,7 +339,7 @@ body {
 .navigation-link {
   background: none;
   border: none;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
   padding: 12px 0;
@@ -354,16 +359,20 @@ body {
   transform: translateX(-50%);
   width: 0;
   height: 2px;
-  background: var(--brand-rose-gold);
+  background: var(--gradient-silver);
+  background-size: 200% 200%;
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 10px rgba(255,255,255,0.6);
 }
 
 .navigation-link:hover {
-  color: var(--brand-wine);
+  color: var(--silver-bright);
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
 }
 
 .navigation-link:hover:after {
   width: 100%;
+  animation: shimmer 2s infinite;
 }
 
 .navigation-utilities {
