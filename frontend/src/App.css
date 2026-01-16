@@ -352,7 +352,122 @@ body {
 }
 
 .utility-link:hover {
-  color: var(--brand-emerald);
+  color: var(--brand-gold);
+}
+
+.login-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gradient-chrome);
+  background-size: 200% 200%;
+  color: var(--text-primary);
+  border: 2px solid var(--silver);
+  padding: 10px 20px;
+  border-radius: 0px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+  animation: silver-glow 3s ease-in-out infinite;
+}
+
+.login-btn:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-silver);
+}
+
+.user-menu {
+  position: relative;
+}
+
+.user-menu-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 2px solid var(--silver);
+  padding: 10px 16px;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.user-menu-trigger:hover {
+  background: var(--gradient-silver);
+  animation: silver-glow 2s ease-in-out infinite;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.user-menu:hover .user-dropdown {
+  display: block;
+}
+
+.user-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background: var(--bg-primary);
+  border: 2px solid var(--silver);
+  min-width: 240px;
+  box-shadow: var(--shadow-lg);
+  z-index: 1000;
+  animation: silver-glow 3s ease-in-out infinite;
+}
+
+.user-info {
+  padding: 20px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.user-greeting {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.user-email,
+.user-phone {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.logout-btn:hover {
+  background: var(--gradient-chrome);
+  color: var(--brand-charcoal);
 }
 
 .cart-button {
