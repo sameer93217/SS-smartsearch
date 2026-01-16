@@ -75,6 +75,16 @@ function App() {
     window.open(whatsappUrl, '_blank');
   };
 
+  const handleProductClick = (product) => {
+    setSelectedProduct(product);
+    setIsProductDetailOpen(true);
+  };
+
+  const handleCloseProductDetail = () => {
+    setIsProductDetailOpen(false);
+    setSelectedProduct(null);
+  };
+
   return (
     <div className="App">
       <Header cartCount={cartCount} onCartClick={() => setIsCartOpen(true)} onAuthClick={() => setIsAuthOpen(true)} />
