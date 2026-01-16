@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { X, MessageCircle, Minus, Plus } from 'lucide-react';
+import { X, MessageCircle, Minus, Plus, ShoppingCart } from 'lucide-react';
 import { Button } from './ui/button';
 import { companyInfo } from '../mock';
 
-const ProductDetailModal = ({ product, isOpen, onClose }) => {
+const ProductDetailModal = ({ product, isOpen, onClose, onAddToCart }) => {
   const [selectedWeight, setSelectedWeight] = useState(0);
   const [selectedPurity, setSelectedPurity] = useState(92);
+  const [quantity, setQuantity] = useState(1);
   const [isValid, setIsValid] = useState(false);
 
   const minWeight = product?.min_weight_grams || 8;
@@ -15,15 +16,14 @@ const ProductDetailModal = ({ product, isOpen, onClose }) => {
 
   useEffect(() => {
     if (product) {
-      // Set default weight to middle of range
       const defaultWeight = Math.floor((minWeight + maxWeight) / 2);
       setSelectedWeight(defaultWeight);
       setSelectedPurity(product?.default_purity || 92);
+      setQuantity(1);
     }
   }, [product, minWeight, maxWeight]);
 
   useEffect(() => {
-    // Validate selections
     const weightValid = selectedWeight >= minWeight && selectedWeight <= maxWeight;
     const purityValid = selectedPurity >= minPurity && selectedPurity <= maxPurity;
     setIsValid(weightValid && purityValid);
@@ -57,23 +57,65 @@ const ProductDetailModal = ({ product, isOpen, onClose }) => {
     }
   };
 
+  const handleQuantityIncrement = () => {
+    setQuantity(quantity + 1);
+  };
+
+  const handleQuantityDecrement = () => {
+    if (quantity > 1) {
+      setQuantity(quantity - 1);
+    }
+  };
+
+  const getDiscountMessage = () => {
+    if (quantity >= 10) {
+      return '🎉 Amazing! 20% discount on 10+ pieces';
+    } else if (quantity >= 5) {
+      return '🎁 Great! 15% discount on 5+ pieces';
+    } else if (quantity >= 3) {
+      return '✨ Nice! 10% discount on 3+ pieces';
+    } else if (quantity >= 2) {
+      return '💫 Good! 5% discount on 2+ pieces';
+    }
+    return null;
+  };
+
   const handleWhatsAppEnquiry = () => {
+    const discountMsg = getDiscountMessage();
     const message = `Hello! I am interested in ${product.name}
 
-Weight: ${selectedWeight} grams
+Quantity: ${quantity} piece${quantity > 1 ? 's' : ''}
+Weight per piece: ${selectedWeight} grams
 Silver Purity: ${selectedPurity}%
+${discountMsg ? `\n${discountMsg}` : ''}
 
-Please share details about availability and pricing.`;
+Please share details about availability, pricing and total cost.`;
 
     const whatsappUrl = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
-  // Generate purity options (60-99)
+  const handleAddToCartClick = () => {
+    if (onAddToCart && isValid) {
+      const customProduct = {
+        ...product,
+        customization: {
+          weight: selectedWeight,
+          purity: selectedPurity,
+          quantity: quantity
+        }
+      };
+      onAddToCart(customProduct);
+      onClose();
+    }
+  };
+
   const purityOptions = [];
   for (let i = minPurity; i <= maxPurity; i++) {
     purityOptions.push(i);
   }
+
+  const discountMessage = getDiscountMessage();
 
   return (
     <>
