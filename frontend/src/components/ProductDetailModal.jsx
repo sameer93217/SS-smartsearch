@@ -1,0 +1,236 @@
+import React, { useState, useEffect } from 'react';
+import { X, MessageCircle, Minus, Plus } from 'lucide-react';
+import { Button } from './ui/button';
+import { companyInfo } from '../mock';
+
+const ProductDetailModal = ({ product, isOpen, onClose }) => {
+  const [selectedWeight, setSelectedWeight] = useState(0);
+  const [selectedPurity, setSelectedPurity] = useState(92);
+  const [isValid, setIsValid] = useState(false);
+
+  const minWeight = product?.min_weight_grams || 8;
+  const maxWeight = product?.max_weight_grams || 250;
+  const minPurity = product?.min_purity || 60;
+  const maxPurity = product?.max_purity || 99;
+
+  useEffect(() => {
+    if (product) {
+      // Set default weight to middle of range
+      const defaultWeight = Math.floor((minWeight + maxWeight) / 2);
+      setSelectedWeight(defaultWeight);
+      setSelectedPurity(product?.default_purity || 92);
+    }
+  }, [product, minWeight, maxWeight]);
+
+  useEffect(() => {
+    // Validate selections
+    const weightValid = selectedWeight >= minWeight && selectedWeight <= maxWeight;
+    const purityValid = selectedPurity >= minPurity && selectedPurity <= maxPurity;
+    setIsValid(weightValid && purityValid);
+  }, [selectedWeight, selectedPurity, minWeight, maxWeight, minPurity, maxPurity]);
+
+  if (!isOpen || !product) return null;
+
+  const handleWeightChange = (e) => {
+    const value = parseInt(e.target.value);
+    if (value >= minWeight && value <= maxWeight) {
+      setSelectedWeight(value);
+    }
+  };
+
+  const handleWeightIncrement = () => {
+    if (selectedWeight < maxWeight) {
+      setSelectedWeight(selectedWeight + 1);
+    }
+  };
+
+  const handleWeightDecrement = () => {
+    if (selectedWeight > minWeight) {
+      setSelectedWeight(selectedWeight - 1);
+    }
+  };
+
+  const handlePurityChange = (e) => {
+    const value = parseInt(e.target.value);
+    if (value >= minPurity && value <= maxPurity) {
+      setSelectedPurity(value);
+    }
+  };
+
+  const handleWhatsAppEnquiry = () => {
+    const message = `Hello! I am interested in ${product.name}
+
+Weight: ${selectedWeight} grams
+Silver Purity: ${selectedPurity}%
+
+Please share details about availability and pricing.`;
+
+    const whatsappUrl = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
+  // Generate purity options (60-99)
+  const purityOptions = [];
+  for (let i = minPurity; i <= maxPurity; i++) {
+    purityOptions.push(i);
+  }
+
+  return (
+    <>
+      <div className="product-detail-overlay" onClick={onClose}></div>
+      <div className="product-detail-modal">
+        <button onClick={onClose} className="product-detail-close">
+          <X />
+        </button>
+
+        <div className="product-detail-content">
+          {/* Product Image */}
+          <div className="product-detail-image-section">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="product-detail-image"
+            />
+            {product.featured && (
+              <span className="product-detail-badge">FEATURED</span>
+            )}
+          </div>
+
+          {/* Product Info & Customization */}
+          <div className="product-detail-info-section">
+            <h2 className="product-detail-title">{product.name}</h2>
+            <p className="product-detail-description">{product.description}</p>
+            <p className="product-detail-category">{product.category}</p>
+
+            {/* Customization Section */}
+            <div className="customization-section">
+              <h3 className="customization-title">Customize Your Order</h3>
+
+              {/* Weight Selection */}
+              <div className="customization-group">
+                <label className="customization-label">
+                  Select Weight (Grams)
+                  <span className="customization-range">
+                    {minWeight}g - {maxWeight}g
+                  </span>
+                </label>
+
+                <div className="weight-selector">
+                  <button
+                    onClick={handleWeightDecrement}
+                    className="weight-btn"
+                    disabled={selectedWeight <= minWeight}
+                  >
+                    <Minus className="icon-xs" />
+                  </button>
+
+                  <div className="weight-display">
+                    <span className="weight-value">{selectedWeight}</span>
+                    <span className="weight-unit">grams</span>
+                  </div>
+
+                  <button
+                    onClick={handleWeightIncrement}
+                    className="weight-btn"
+                    disabled={selectedWeight >= maxWeight}
+                  >
+                    <Plus className="icon-xs" />
+                  </button>
+                </div>
+
+                {/* Weight Slider */}
+                <input
+                  type="range"
+                  min={minWeight}
+                  max={maxWeight}
+                  value={selectedWeight}
+                  onChange={handleWeightChange}
+                  className="weight-slider"
+                />
+                <div className="slider-labels">
+                  <span>{minWeight}g</span>
+                  <span>{maxWeight}g</span>
+                </div>
+              </div>
+
+              {/* Purity Selection */}
+              <div className="customization-group">
+                <label className="customization-label">
+                  Select Silver Purity
+                  <span className="customization-range">
+                    {minPurity}% - {maxPurity}%
+                  </span>
+                </label>
+
+                <div className="purity-selector">
+                  <select
+                    value={selectedPurity}
+                    onChange={handlePurityChange}
+                    className="purity-select"
+                  >
+                    {purityOptions.map(purity => (
+                      <option key={purity} value={purity}>
+                        {purity}% Silver
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Purity Slider */}
+                <input
+                  type="range"
+                  min={minPurity}
+                  max={maxPurity}
+                  value={selectedPurity}
+                  onChange={handlePurityChange}
+                  className="purity-slider"
+                />
+                <div className="slider-labels">
+                  <span>{minPurity}%</span>
+                  <span>{maxPurity}%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Selection Summary */}
+            <div className="selection-summary">
+              <h4 className="summary-title">Your Selection</h4>
+              <div className="summary-details">
+                <div className="summary-item">
+                  <span className="summary-label">Product:</span>
+                  <span className="summary-value">{product.name}</span>
+                </div>
+                <div className="summary-item">
+                  <span className="summary-label">Weight:</span>
+                  <span className="summary-value">{selectedWeight} grams</span>
+                </div>
+                <div className="summary-item">
+                  <span className="summary-label">Purity:</span>
+                  <span className="summary-value">{selectedPurity}% Silver</span>
+                </div>
+              </div>
+            </div>
+
+            {/* WhatsApp Enquiry Button */}
+            <Button
+              onClick={handleWhatsAppEnquiry}
+              disabled={!isValid}
+              className="btn-primary btn-whatsapp-enquiry"
+            >
+              <MessageCircle className="icon-sm" />
+              Send Enquiry on WhatsApp
+            </Button>
+
+            {!isValid && (
+              <p className="validation-message">
+                Please select valid weight and purity to proceed
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default ProductDetailModal;
