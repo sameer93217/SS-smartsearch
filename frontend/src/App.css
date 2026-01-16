@@ -732,11 +732,31 @@ body {
 }
 
 .feature-card {
-  background: var(--bg-primary);
+  background: var(--bg-card);
   padding: 40px;
-  border: 1px solid var(--border-light);
+  border: 2px solid var(--border-silver);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-silver);
+  background-size: 200% 200%;
+  animation: shimmer 4s infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
 }
 
 .feature-card:hover {
