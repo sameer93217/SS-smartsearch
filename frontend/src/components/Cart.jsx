@@ -12,16 +12,20 @@ const Cart = ({ isOpen, onClose, cartItems, onUpdateQuantity, onRemoveItem }) =>
   }, 0);
 
   const handleWhatsAppOrder = () => {
-    let message = "Hello! I would like to order the following items:\n\n";
+    let message = "Hello! I would like to enquire about the following silver items:\n\n";
     
     cartItems.forEach((item, index) => {
       message += `${index + 1}. ${item.name}\n`;
       message += `   Quantity: ${item.quantity}\n`;
-      message += `   Price: ₹${item.price}\n\n`;
+      if (item.customization) {
+        message += `   Weight: ${item.customization.weight}g per piece\n`;
+        message += `   Purity: ${item.customization.purity}%\n`;
+      }
+      message += `   Base Price: ₹${item.price}\n\n`;
     });
     
-    message += `Total: ₹${total.toLocaleString('en-IN')}\n\n`;
-    message += "Please confirm availability and delivery details.";
+    message += `Total Items: ${cartItems.length}\n\n`;
+    message += "Please share exact pricing, availability, and delivery details for these items.";
     
     const whatsappUrl = `https://wa.me/${companyInfo.whatsapp}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
@@ -32,7 +36,7 @@ const Cart = ({ isOpen, onClose, cartItems, onUpdateQuantity, onRemoveItem }) =>
       <div className="cart-overlay" onClick={onClose}></div>
       <div className="cart-drawer">
         <div className="cart-header">
-          <h2 className="cart-title">Your Cart</h2>
+          <h2 className="cart-title">My Enquiry</h2>
           <button onClick={onClose} className="cart-close">
             <X />
           </button>
@@ -41,13 +45,17 @@ const Cart = ({ isOpen, onClose, cartItems, onUpdateQuantity, onRemoveItem }) =>
         <div className="cart-content">
           {cartItems.length === 0 ? (
             <div className="cart-empty">
-              <p>Your cart is empty</p>
+              <p className="cart-empty-message">No items selected yet. Browse our silver collection and add items to your enquiry.</p>
               <Button onClick={onClose} className="btn-primary">
-                Continue Shopping
+                Browse Products
               </Button>
             </div>
           ) : (
             <>
+              <div className="cart-description">
+                <p>Review your selected silver items below. Once ready, send the enquiry on WhatsApp to get exact pricing and availability.</p>
+              </div>
+              
               <div className="cart-items">
                 {cartItems.map((item) => (
                   <div key={item.id} className="cart-item">
@@ -55,6 +63,12 @@ const Cart = ({ isOpen, onClose, cartItems, onUpdateQuantity, onRemoveItem }) =>
                     <div className="cart-item-details">
                       <h4 className="cart-item-name">{item.name}</h4>
                       <p className="cart-item-price">₹{item.price}</p>
+                      {item.customization && (
+                        <div className="cart-item-customization">
+                          <span className="custom-detail">Weight: {item.customization.weight}g</span>
+                          <span className="custom-detail">Purity: {item.customization.purity}%</span>
+                        </div>
+                      )}
                       <div className="cart-item-quantity">
                         <button
                           onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
@@ -81,14 +95,14 @@ const Cart = ({ isOpen, onClose, cartItems, onUpdateQuantity, onRemoveItem }) =>
                 ))}
               </div>
 
+              <div className="cart-trust-note">
+                <p>We provide authentic silver with verified purity. Pricing is shared transparently before confirmation.</p>
+              </div>
+
               <div className="cart-footer">
-                <div className="cart-total">
-                  <span className="cart-total-label">Total:</span>
-                  <span className="cart-total-value">₹{total.toLocaleString('en-IN')}</span>
-                </div>
                 <Button onClick={handleWhatsAppOrder} className="btn-primary btn-whatsapp">
                   <Phone className="icon-sm" />
-                  Order via WhatsApp
+                  Send Enquiry for Selected Items on WhatsApp
                 </Button>
               </div>
             </>
