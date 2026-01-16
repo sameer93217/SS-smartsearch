@@ -129,10 +129,10 @@ body {
 
 .App {
   min-height: 100vh;
-  background: linear-gradient(180deg, 
-    var(--bg-primary) 0%, 
-    var(--bg-secondary) 50%,
-    var(--bg-subtle) 100%);
+  background: radial-gradient(circle at top right, 
+    var(--platinum) 0%, 
+    var(--bg-primary) 40%,
+    var(--bg-secondary) 100%);
   position: relative;
 }
 
@@ -143,9 +143,12 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--gradient-luxury);
+  background: var(--gradient-silver);
+  background-size: 400% 400%;
+  opacity: 0.03;
   pointer-events: none;
   z-index: 0;
+  animation: shimmer 8s ease-in-out infinite;
 }
 
 /* ========================================
