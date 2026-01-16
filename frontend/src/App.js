@@ -90,6 +90,11 @@ function App() {
       <Header cartCount={cartCount} onCartClick={() => setIsCartOpen(true)} onAuthClick={() => setIsAuthOpen(true)} />
       <Toaster position="top-right" />
       <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
+      <ProductDetailModal 
+        product={selectedProduct} 
+        isOpen={isProductDetailOpen} 
+        onClose={handleCloseProductDetail} 
+      />
       
       {/* Hero Section */}
       <section id="home" className="hero-section">
