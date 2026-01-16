@@ -3,16 +3,20 @@ import './App.css';
 import Header from './components/Header';
 import Cart from './components/Cart';
 import ProductCard from './components/ProductCard';
+import AuthModal from './components/AuthModal';
 import { products, testimonials, galleryImages, categories, companyInfo } from './mock';
 import { Button } from './components/ui/button';
 import { Star, Phone, Mail, MapPin, Award, Users, Clock, Shield, ArrowRight } from 'lucide-react';
 import { Toaster } from './components/ui/sonner';
 import { toast } from 'sonner';
+import { useAuth } from './contexts/AuthContext';
 
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { isAuthenticated } = useAuth();
 
   useEffect(() => {
     const savedCart = localStorage.getItem('cart');
