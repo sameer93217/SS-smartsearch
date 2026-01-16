@@ -343,52 +343,67 @@ body {
    Buttons - Sharp Rectangular Design
    ======================================== */
 
+/* Primary Button - Premium Emerald */
 .btn-primary {
   background: var(--brand-emerald);
-  color: white;
-  border: 1px solid var(--brand-emerald);
+  color: var(--text-inverse);
+  border: 2px solid var(--brand-emerald);
   border-radius: 0px;
-  padding: 16px 32px;
-  min-width: 180px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 18px 36px;
+  min-width: 200px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
   background: var(--brand-emerald-dark);
   border-color: var(--brand-emerald-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(20, 107, 58, 0.3);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
+.btn-primary:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Secondary Button - Gold Outline */
 .btn-secondary {
   background: transparent;
-  color: var(--brand-emerald);
-  border: 1px solid var(--brand-emerald);
+  color: var(--brand-gold-dark);
+  border: 2px solid var(--brand-gold);
   border-radius: 0px;
-  padding: 16px 32px;
-  min-width: 180px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: 18px 36px;
+  min-width: 200px;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .btn-secondary:hover {
-  background: var(--brand-emerald);
-  color: white;
+  background: var(--brand-gold);
+  color: var(--text-inverse);
+  border-color: var(--brand-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-whatsapp-cta {
