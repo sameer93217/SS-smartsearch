@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Menu, X, Phone } from 'lucide-react';
+import { ShoppingCart, Menu, X, Phone, User, LogOut } from 'lucide-react';
 import { Button } from './ui/button';
+import { useAuth } from '../contexts/AuthContext';
 
-const Header = ({ cartCount, onCartClick }) => {
+const Header = ({ cartCount, onCartClick, onAuthClick }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
 
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -44,6 +46,32 @@ const Header = ({ cartCount, onCartClick }) => {
             <a href="tel:9618179890" className="utility-link">
               <Phone className="icon-sm" />
             </a>
+            
+            {isAuthenticated ? (
+              <div className="user-menu">
+                <button className="user-menu-trigger">
+                  <User className="icon-sm" />
+                  <span className="user-name">{user?.name}</span>
+                </button>
+                <div className="user-dropdown">
+                  <div className="user-info">
+                    <p className="user-greeting">Hello, {user?.name}!</p>
+                    {user?.email && <p className="user-email">{user.email}</p>}
+                    {user?.phone && <p className="user-phone">{user.phone}</p>}
+                  </div>
+                  <button onClick={logout} className="logout-btn">
+                    <LogOut className="icon-xs" />
+                    Logout
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button onClick={onAuthClick} className="login-btn">
+                <User className="icon-sm" />
+                <span>Login</span>
+              </button>
+            )}
+            
             <button onClick={onCartClick} className="cart-button">
               <ShoppingCart className="icon-sm" />
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
@@ -76,6 +104,11 @@ const Header = ({ cartCount, onCartClick }) => {
           <button onClick={() => scrollToSection('contact')} className="mobile-menu-link">
             Contact
           </button>
+          {!isAuthenticated && (
+            <button onClick={() => { onAuthClick(); setMobileMenuOpen(false); }} className="mobile-menu-link">
+              Login / Sign Up
+            </button>
+          )}
         </div>
       )}
     </header>
