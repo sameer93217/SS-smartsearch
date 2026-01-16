@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Query
+from fastapi import FastAPI, APIRouter, HTTPException, Query, Depends
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -7,12 +7,19 @@ import logging
 from pathlib import Path
 from typing import List, Optional
 from datetime import datetime
+import uuid
 from models import (
     Product, ProductCreate, ProductUpdate,
     Order, OrderCreate, OrderStatusUpdate, OrderItem,
     Testimonial, TestimonialCreate,
     GalleryImage, GalleryImageCreate,
     CompanyInfo
+)
+from auth_models import UserCreate, UserLogin, Token, UserResponse, UserUpdate, PasswordChange
+from cart_models import CartUpdate, CartItemDetail
+from auth import (
+    get_password_hash, verify_password, create_access_token,
+    get_current_user, get_current_user_optional
 )
 
 ROOT_DIR = Path(__file__).parent
