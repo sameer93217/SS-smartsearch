@@ -74,8 +74,9 @@ function App() {
 
   return (
     <div className="App">
-      <Header cartCount={cartCount} onCartClick={() => setIsCartOpen(true)} />
+      <Header cartCount={cartCount} onCartClick={() => setIsCartOpen(true)} onAuthClick={() => setIsAuthOpen(true)} />
       <Toaster position="top-right" />
+      <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
       
       {/* Hero Section */}
       <section id="home" className="hero-section">
