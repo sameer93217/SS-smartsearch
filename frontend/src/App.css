@@ -195,14 +195,14 @@ body {
    ======================================== */
 
 .navigation-header {
-  background: rgba(253, 252, 247, 0.95);
-  border-bottom: 1px solid var(--border-light);
-  padding: 24px 0;
+  background: rgba(250, 248, 243, 0.98);
+  border-bottom: 2px solid var(--border-gold);
+  padding: 28px 0;
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(20px);
-  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--shadow-md);
   transition: all 0.3s ease;
 }
 
@@ -213,23 +213,41 @@ body {
 }
 
 .navigation-logo {
-  font-size: 22px;
-  font-weight: 300;
-  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--brand-wine);
   cursor: pointer;
-  transition: color 0.3s ease;
-  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
+  font-family: 'Cinzel', serif;
+  position: relative;
+}
+
+.navigation-logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--brand-rose-gold), var(--brand-bronze));
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navigation-logo:hover {
-  color: var(--brand-gold);
+  color: var(--brand-rose-gold);
+  transform: translateY(-2px);
+}
+
+.navigation-logo:hover::after {
+  width: 100%;
 }
 
 .navigation-menu {
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: 48px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -239,29 +257,31 @@ body {
   background: none;
   border: none;
   color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: 13px;
+  font-weight: 600;
   padding: 12px 0;
   position: relative;
   cursor: pointer;
   transition: color 0.3s ease;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .navigation-link:after {
   content: '';
   position: absolute;
-  bottom: 8px;
-  left: 0;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 0;
   height: 2px;
-  background: var(--brand-gold);
+  background: var(--brand-rose-gold);
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navigation-link:hover {
-  color: var(--brand-gold);
+  color: var(--brand-wine);
 }
 
 .navigation-link:hover:after {
