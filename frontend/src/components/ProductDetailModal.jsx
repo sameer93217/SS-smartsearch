@@ -149,8 +149,7 @@ Please share details about availability, pricing and discount for ${quantity} pi
               {/* Quantity Selection */}
               <div className="customization-group">
                 <label className="customization-label">
-                  Select Quantity (Pieces)
-                  <span className="customization-highlight">Buy More, Save More!</span>
+                  Number of Pieces
                 </label>
 
                 <div className="quantity-selector-large">
@@ -173,24 +172,6 @@ Please share details about availability, pricing and discount for ${quantity} pi
                   >
                     <Plus />
                   </button>
-                </div>
-
-                {/* Discount Incentive Message */}
-                {discountMessage && (
-                  <div className="discount-message">
-                    {discountMessage}
-                  </div>
-                )}
-
-                {/* Bulk Purchase Benefits */}
-                <div className="bulk-benefits">
-                  <p className="bulk-title">🎁 Bulk Purchase Discounts:</p>
-                  <ul className="bulk-list">
-                    <li>2+ pieces = 5% off</li>
-                    <li>3+ pieces = 10% off</li>
-                    <li>5+ pieces = 15% off</li>
-                    <li>10+ pieces = 20% off</li>
-                  </ul>
                 </div>
               </div>
 
