@@ -980,9 +980,9 @@ body {
 }
 
 .btn-add-cart {
-  background: linear-gradient(135deg, var(--brand-wine) 0%, var(--brand-wine-dark) 100%);
+  background: linear-gradient(135deg, var(--brand-gold) 0%, var(--brand-gold-dark) 100%);
   color: var(--text-inverse);
-  border: none;
+  border: 2px solid var(--brand-gold);
   border-radius: 0px;
   padding: 14px 24px;
   font-size: 11px;
@@ -994,10 +994,11 @@ body {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-gold);
   font-family: 'Montserrat', sans-serif;
   position: relative;
   overflow: hidden;
+  animation: gold-pulse 3s ease-in-out infinite;
 }
 
 .btn-add-cart::before {
@@ -1007,7 +1008,7 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
   transition: left 0.5s ease;
 }
 
@@ -1016,9 +1017,9 @@ body {
 }
 
 .btn-add-cart:hover {
-  background: linear-gradient(135deg, var(--brand-wine-dark) 0%, #3A1623 100%);
+  background: linear-gradient(135deg, var(--brand-gold-light) 0%, var(--brand-gold) 100%);
   transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 8px 32px rgba(255,215,0,0.6);
 }
 
 /* ========================================
