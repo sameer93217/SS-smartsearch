@@ -769,9 +769,10 @@ body {
 .feature-icon {
   width: 64px;
   height: 64px;
-  color: var(--brand-rose-gold);
+  color: var(--silver-bright);
   margin-bottom: 28px;
-  filter: drop-shadow(0 4px 12px rgba(184,125,95,0.3));
+  filter: drop-shadow(0 4px 12px rgba(255,255,255,0.4));
+  animation: gold-pulse 3s ease-in-out infinite;
 }
 
 .feature-title {
