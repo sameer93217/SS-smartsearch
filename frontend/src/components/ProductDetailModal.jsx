@@ -294,7 +294,7 @@ Please share details about availability, pricing and discount for ${quantity} pi
                 className="btn-primary btn-add-to-cart-modal"
               >
                 <ShoppingCart className="icon-sm" />
-                Add {quantity} to Cart
+                Add to Enquiry
               </Button>
 
               <Button
@@ -306,6 +306,11 @@ Please share details about availability, pricing and discount for ${quantity} pi
                 Enquire on WhatsApp
               </Button>
             </div>
+
+            {/* Helper Text */}
+            <p className="helper-text">
+              Prices depend on weight, purity, and design. Final price will be shared on WhatsApp.
+            </p>
 
             {!isValid && (
               <p className="validation-message">
