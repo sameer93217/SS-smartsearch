@@ -162,14 +162,15 @@ body {
    ======================================== */
 
 .navigation-header {
-  background: var(--bg-primary);
+  background: rgba(253, 252, 247, 0.95);
   border-bottom: 1px solid var(--border-light);
-  padding: 20px 0;
+  padding: 24px 0;
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(12px);
-  background: rgba(255, 254, 242, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
 }
 
 .header-content {
@@ -179,21 +180,23 @@ body {
 }
 
 .navigation-logo {
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 22px;
+  font-weight: 300;
   color: var(--text-primary);
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .navigation-logo:hover {
-  color: var(--brand-emerald);
+  color: var(--brand-gold);
 }
 
 .navigation-menu {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 40px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -208,7 +211,9 @@ body {
   padding: 12px 0;
   position: relative;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .navigation-link:after {
@@ -217,13 +222,13 @@ body {
   bottom: 8px;
   left: 0;
   width: 0;
-  height: 1px;
-  background: var(--brand-emerald);
-  transition: width 0.3s ease;
+  height: 2px;
+  background: var(--brand-gold);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .navigation-link:hover {
-  color: var(--brand-emerald);
+  color: var(--brand-gold);
 }
 
 .navigation-link:hover:after {
