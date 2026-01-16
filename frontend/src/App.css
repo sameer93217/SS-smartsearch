@@ -3,37 +3,47 @@
    Heritage Luxury Theme
    ======================================== */
 
-/* Brand Colors - Heritage Luxury */
+/* Brand Colors - Ultra Premium Luxury */
 :root {
-  /* Background - Warm Foundation */
-  --bg-primary: #fffef2;
-  --bg-secondary: #f6f5e8;
-  --bg-subtle: #ebeade;
+  /* Background - Sophisticated Neutrals */
+  --bg-primary: #FDFCF7;
+  --bg-secondary: #F5F3ED;
+  --bg-subtle: #E8E6DC;
+  --bg-dark: #1C1B1A;
   
-  /* Brand Accents - Emerald & Gold */
-  --brand-emerald: #146B3A;
-  --brand-emerald-dark: #0f5a2e;
-  --brand-gold: #D4AF37;
-  --brand-gold-light: #e8c968;
+  /* Premium Accents - Deep Emerald & Champagne Gold */
+  --brand-emerald: #0A4D2E;
+  --brand-emerald-dark: #06301C;
+  --brand-emerald-light: #0D5F38;
+  --brand-gold: #C9A961;
+  --brand-gold-dark: #B08D43;
+  --brand-gold-light: #E5C878;
   
-  /* Text Hierarchy */
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --text-light: #bcbbb4;
-  --text-meta: #4a4a4a;
+  /* Text Hierarchy - Rich Contrast */
+  --text-primary: #1C1B1A;
+  --text-secondary: #5C5B58;
+  --text-light: #9B9A97;
+  --text-meta: #706F6C;
+  --text-inverse: #FDFCF7;
   
   /* Interactive States */
-  --interactive-base: #146B3A;
-  --interactive-hover: #0f5a2e;
-  --focus-outline: #146B3A;
+  --interactive-base: #0A4D2E;
+  --interactive-hover: #06301C;
+  --focus-outline: #C9A961;
   
   /* Borders */
-  --border-light: #bcbbb4;
-  --border-medium: #cccccc;
-  --border-subtle: rgba(51,51,51,0.2);
+  --border-light: #D4D3CE;
+  --border-medium: #B8B7B2;
+  --border-subtle: rgba(28,27,26,0.1);
+  
+  /* Shadows - Sophisticated Depth */
+  --shadow-sm: 0 2px 8px rgba(28,27,26,0.06);
+  --shadow-md: 0 4px 16px rgba(28,27,26,0.08);
+  --shadow-lg: 0 8px 32px rgba(28,27,26,0.12);
+  --shadow-xl: 0 16px 48px rgba(28,27,26,0.15);
   
   /* Status Colors */
-  --status-success: #4a4a4a;
+  --status-success: #0A4D2E;
 }
 
 /* Reset & Base */
