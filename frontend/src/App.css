@@ -540,10 +540,11 @@ body {
 }
 
 .feature-icon {
-  width: 56px;
-  height: 56px;
-  color: var(--brand-gold);
-  margin-bottom: 24px;
+  width: 64px;
+  height: 64px;
+  color: var(--brand-rose-gold);
+  margin-bottom: 28px;
+  filter: drop-shadow(0 4px 12px rgba(184,125,95,0.3));
 }
 
 .feature-title {
