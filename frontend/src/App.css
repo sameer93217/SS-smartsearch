@@ -1441,6 +1441,171 @@ body {
 }
 
 /* ========================================
+   AUTH MODAL STYLES
+   ======================================== */
+
+.auth-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.auth-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-primary);
+  width: 90%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 1001;
+  box-shadow: var(--shadow-xl), 0 0 100px rgba(192,192,192,0.3);
+  animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid var(--silver);
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -40%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.auth-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px;
+  border-bottom: 2px solid var(--border-silver);
+  background: var(--gradient-silver);
+  background-size: 200% 200%;
+  animation: shimmer 6s infinite;
+}
+
+.auth-modal-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -0.01em;
+}
+
+.auth-modal-close {
+  background: transparent;
+  border: 2px solid var(--silver);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: var(--text-primary);
+}
+
+.auth-modal-close:hover {
+  background: var(--gradient-chrome);
+  transform: rotate(90deg);
+  animation: silver-glow 2s ease-in-out infinite;
+}
+
+.auth-form {
+  padding: 32px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid var(--border-medium);
+  border-radius: 0px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-family: 'Playfair Display', serif;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--silver-dark);
+  box-shadow: 0 0 0 3px rgba(192,192,192,0.1),
+              var(--shadow-silver);
+  animation: silver-glow 2s ease-in-out infinite;
+}
+
+.form-group small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.auth-modal-footer {
+  padding: 24px 32px;
+  border-top: 2px solid var(--border-silver);
+  background: var(--bg-secondary);
+  text-align: center;
+}
+
+.auth-modal-footer p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.auth-switch-btn {
+  background: none;
+  border: none;
+  color: var(--brand-gold);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 14px;
+  transition: color 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.auth-switch-btn:hover {
+  color: var(--brand-gold-dark);
+  animation: gold-pulse 1.5s ease-in-out infinite;
+}
+
+/* ========================================
    Responsive Design
    ======================================== */
 
