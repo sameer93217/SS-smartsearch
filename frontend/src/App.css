@@ -3,64 +3,113 @@
    Heritage Luxury Theme
    ======================================== */
 
-/* Ultra Premium Luxury Color Palette */
+/* Ultra Premium Luxury Color Palette - SILVER SHIMMER */
 :root {
-  /* Sophisticated Backgrounds - Ivory & Pearl */
-  --bg-primary: #FAF8F3;
-  --bg-secondary: #F0EDE5;
-  --bg-subtle: #E5E1D8;
-  --bg-dark: #1A1614;
+  /* Sophisticated Silver Backgrounds */
+  --bg-primary: #F8F8F8;
+  --bg-secondary: #ECECEC;
+  --bg-subtle: #E0E0E0;
+  --bg-dark: #1A1A1A;
   
-  /* Premium Luxury Accents - Deep Wine & Rose Gold */
-  --brand-wine: #6B2C3E;
-  --brand-wine-dark: #4A1E2B;
-  --brand-wine-light: #8C3D52;
-  --brand-rose-gold: #B87D5F;
-  --brand-rose-gold-dark: #9A6148;
-  --brand-rose-gold-light: #D4A286;
-  --brand-bronze: #8B6F47;
-  --brand-bronze-light: #B8936B;
+  /* Metallic Silver Accents - SHIMMERING */
+  --silver: #C0C0C0;
+  --silver-light: #E8E8E8;
+  --silver-dark: #A0A0A0;
+  --silver-shine: #FFFFFF;
+  --platinum: #E5E4E2;
+  --chrome: #8B8B8B;
   
-  /* Alternative: Navy & Platinum (uncomment to use)
-  --brand-navy: #1B2B4A;
-  --brand-navy-dark: #0F1829;
-  --brand-platinum: #B4A89F;
-  --brand-platinum-light: #D4CCC3;
-  */
+  /* Luxury Accents - Deep Charcoal & Gold */
+  --brand-charcoal: #2C2C2C;
+  --brand-charcoal-dark: #1A1A1A;
+  --brand-gold: #D4AF37;
+  --brand-gold-dark: #B8941F;
+  --brand-gold-light: #E8C968;
   
   /* Rich Text Hierarchy */
-  --text-primary: #2C2420;
-  --text-secondary: #6B6158;
-  --text-light: #9B9188;
-  --text-meta: #7A7068;
-  --text-inverse: #FAF8F3;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4A4A4A;
+  --text-light: #8A8A8A;
+  --text-meta: #6A6A6A;
+  --text-inverse: #FFFFFF;
   
   /* Interactive States */
-  --interactive-base: #6B2C3E;
-  --interactive-hover: #4A1E2B;
-  --focus-outline: #B87D5F;
+  --interactive-base: #2C2C2C;
+  --interactive-hover: #1A1A1A;
+  --focus-outline: #D4AF37;
   
   /* Elegant Borders */
-  --border-light: #D8D2C8;
-  --border-medium: #C4BCB0;
-  --border-subtle: rgba(44,36,32,0.08);
-  --border-gold: rgba(184,125,95,0.3);
+  --border-light: #D8D8D8;
+  --border-medium: #C0C0C0;
+  --border-subtle: rgba(26,26,26,0.08);
+  --border-silver: rgba(192,192,192,0.4);
   
-  /* Sophisticated Shadows - Deeper & Richer */
-  --shadow-sm: 0 2px 12px rgba(44,36,32,0.08);
-  --shadow-md: 0 6px 20px rgba(44,36,32,0.12);
-  --shadow-lg: 0 12px 40px rgba(44,36,32,0.16);
-  --shadow-xl: 0 20px 60px rgba(44,36,32,0.20);
-  --shadow-gold: 0 8px 32px rgba(184,125,95,0.25);
+  /* Metallic Shadows - Silver Glow */
+  --shadow-sm: 0 2px 12px rgba(192,192,192,0.15);
+  --shadow-md: 0 6px 24px rgba(192,192,192,0.20);
+  --shadow-lg: 0 12px 40px rgba(192,192,192,0.25);
+  --shadow-xl: 0 20px 60px rgba(192,192,192,0.30);
+  --shadow-silver: 0 8px 32px rgba(255,255,255,0.4);
+  --shadow-gold: 0 8px 32px rgba(212,175,55,0.25);
   
-  /* Gradient Overlays */
-  --gradient-luxury: linear-gradient(135deg, 
-    rgba(107, 44, 62, 0.05) 0%, 
-    rgba(184, 125, 95, 0.08) 100%);
+  /* Silver Shimmer Gradients */
+  --gradient-silver: linear-gradient(135deg, 
+    #E8E8E8 0%, 
+    #FFFFFF 25%,
+    #C0C0C0 50%,
+    #FFFFFF 75%,
+    #E8E8E8 100%);
+  
+  --gradient-chrome: linear-gradient(135deg,
+    #8B8B8B 0%,
+    #C0C0C0 25%,
+    #FFFFFF 50%,
+    #C0C0C0 75%,
+    #8B8B8B 100%);
+    
+  --gradient-platinum: linear-gradient(135deg,
+    #E5E4E2 0%,
+    #FFFFFF 50%,
+    #E5E4E2 100%);
+  
+  /* Animated Shimmer */
+  --shimmer-animation: shimmer 3s ease-in-out infinite;
   
   /* Status Colors */
-  --status-success: #6B2C3E;
-  --status-warning: #B87D5F;
+  --status-success: #2C2C2C;
+  --status-warning: #D4AF37;
+}
+
+/* Silver Shimmer Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes silver-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255,255,255,0.3),
+                0 0 40px rgba(192,192,192,0.2),
+                inset 0 0 20px rgba(255,255,255,0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255,255,255,0.5),
+                0 0 60px rgba(192,192,192,0.3),
+                inset 0 0 30px rgba(255,255,255,0.2);
+  }
+}
+
+@keyframes gold-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(212,175,55,0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(212,175,55,0.6);
+  }
 }
 
 /* Reset & Base */
